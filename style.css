@@ -1,0 +1,1741 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f6ff;
+    color: #243047;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    background-color: #176b87;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+body > p {
+    text-align: center;
+    font-size: 17px;
+}
+
+h2 {
+    text-align: center;
+    color: #176b87;
+}
+
+form {
+    max-width: 500px;
+    margin: 25px auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    background-color: #176b87;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #10556d;
+}
+
+/* =================================
+   TRAVEL BUDGET CALCULATOR PAGE
+================================= */
+
+.budget-page {
+    background: #f8faf9;
+    color: #173b35;
+    min-height: 100vh;
+}
+
+
+.budget-hero {
+    padding: 80px 20px;
+    text-align: center;
+    color: white;
+
+    background-image:
+        linear-gradient(
+            rgba(15, 45, 38, 0.65),
+            rgba(15, 45, 38, 0.65)
+        ),
+        url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=85");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 200px;
+}
+
+
+.budget-subtitle {
+    color: #ffc477;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.budget-hero h1 {
+    font-size: 44px;
+    margin-bottom: 15px;
+}
+
+.budget-hero h1 span {
+    color: #ffc477;
+}
+
+.budget-hero > p:last-child {
+    color: #e2eae6;
+    line-height: 1.7;
+}
+
+.budget-main {
+    max-width: 760px;
+    margin: auto;
+    padding: 55px 20px 70px;
+}
+
+.budget-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.budget-heading h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.budget-heading p {
+    color: #777;
+    line-height: 1.7;
+}
+
+.budget-card {
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(23, 59, 53, 0.09);
+    border: 1px solid #e8eeea;
+}
+
+.budget-field {
+    margin-bottom: 22px;
+}
+
+.budget-field label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+.budget-field input {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #d8e0dc;
+    border-radius: 8px;
+    background: #fcfdfc;
+    font-size: 15px;
+    outline: none;
+}
+
+.budget-field input:focus {
+    border-color: #173b35;
+    box-shadow: 0 0 0 3px rgba(23, 59, 53, 0.1);
+}
+
+.budget-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.expense-heading {
+    border-bottom: 1px solid #e5ebe7;
+    padding-bottom: 15px;
+    margin: 12px 0 25px;
+    font-size: 19px;
+}
+
+.budget-submit {
+    width: 100%;
+    padding: 15px;
+    background: #173b35;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.budget-submit:hover {
+    background: #285d50;
+    transform: translateY(-2px);
+}
+
+.budget-back {
+    display: block;
+    width: fit-content;
+    margin: 22px auto 0;
+    color: #173b35;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.budget-back:hover {
+    color: #d99a4e;
+}
+
+.budget-note {
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+.budget-footer {
+    background: #173b35;
+    color: #cbd5d1;
+    padding: 24px 15px;
+    text-align: center;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .budget-hero h1 {
+        font-size: 32px;
+    }
+
+    .budget-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .budget-card {
+        padding: 22px;
+    }
+
+    .budget-page .navbar {
+        height: auto;
+        min-height: 80px;
+        padding: 20px 5%;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .budget-page nav {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+}
+
+/* Budget page navigation bar */
+
+.budget-page {
+    margin: 0;
+    padding: 0;
+}
+
+.budget-page .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 22px 6%;
+    background-color: #ffffff;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+.budget-page .logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #173b35;
+}
+
+.budget-page .logo span {
+    color: #d99a4e;
+}
+
+.budget-page nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 28px;
+}
+
+.budget-page nav a {
+    color: #173b35;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.budget-page nav a:hover,
+.budget-page nav a.active {
+    color: #d99a4e;
+}
+
+@media (max-width: 600px) {
+    .budget-page .navbar {
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .budget-page nav {
+        justify-content: center;
+        gap: 16px;
+    }
+}
+
+
+
+
+/* =========================================
+   SMART TRAVEL GUIDE - HOME PAGE
+========================================= */
+
+body:has(.hero) {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #ffffff;
+    color: #243b35;
+}
+
+/* NAVIGATION BAR */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 6%;
+    background: #ffffff;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.07);
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #173b35;
+}
+
+.logo span,
+.footer-about span {
+    color: #d99a4e;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+.navbar nav a {
+    text-decoration: none;
+    color: #173b35;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+    color: #d99a4e;
+}
+
+.nav-btn {
+    width: auto;
+    padding: 12px 24px;
+    background: #173b35;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+.nav-btn:hover {
+    background: #285d50;
+}
+
+/* HERO SECTION WITH BACKGROUND IMAGE */
+
+.hero {
+    min-height: 530px;
+    display: flex;
+    align-items: center;
+    padding: 60px 8%;
+    color: white;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(15, 40, 34, 0.85),
+            rgba(15, 40, 34, 0.25)
+        ),
+        url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=85");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero-subtitle {
+    color: #ffc477;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    background: transparent;
+    color: white;
+    text-align: left;
+    padding: 0;
+    border-radius: 0;
+    font-size: clamp(38px, 5vw, 64px);
+    line-height: 1.2;
+    margin: 0 0 20px;
+}
+
+.hero h1 span {
+    display: block;
+    color: #ffc477;
+}
+
+.hero-description {
+    max-width: 550px;
+    color: #f0f4f2;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* DESTINATION SEARCH */
+
+.search-box {
+    display: flex;
+    max-width: 570px;
+    gap: 10px;
+    margin: 28px 0;
+    padding: 8px;
+    background: white;
+    border-radius: 10px;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 13px;
+    border: none;
+    outline: none;
+}
+
+.search-box button {
+    width: auto;
+    padding: 13px 18px;
+    background: #d99a4e;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.search-box button:hover {
+    background: #c78332;
+}
+
+.hero-btn {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 14px 25px;
+    background: #ffffff;
+    color: #173b35;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.hero-btn:hover {
+    background: #ffc477;
+    transform: translateY(-2px);
+}
+
+/* SECTION HEADINGS */
+
+.popular-section,
+.category-section {
+    padding: 75px 6%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading > p {
+    color: #c78332;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    color: #173b35;
+    font-size: 34px;
+    margin: 12px 0;
+}
+
+.section-heading span {
+    color: #737d78;
+    font-size: 15px;
+}
+
+/* POPULAR DESTINATION CARDS */
+
+.destination-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.destination-card {
+    overflow: hidden;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.destination-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.13);
+}
+
+.destination-card img {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.destination-info {
+    padding: 20px;
+}
+
+.destination-info h3 {
+    margin: 0 0 10px;
+    color: #173b35;
+    font-size: 20px;
+}
+
+.destination-info p {
+    margin: 0;
+    color: #737d78;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+/* EXPLORE BY CATEGORY */
+
+.category-section {
+    background: #f4f7f5;
+}
+
+.category-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.category-card {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+    border-radius: 14px;
+    color: white;
+}
+
+.category-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+
+.category-card:hover img {
+    transform: scale(1.08);
+}
+
+.category-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 22px;
+    background: linear-gradient(
+        transparent,
+        rgba(0, 0, 0, 0.8)
+    );
+}
+
+.category-overlay h3 {
+    margin: 0 0 8px;
+    font-size: 23px;
+}
+
+.category-overlay p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* FOOTER */
+
+.footer {
+    background: #173b35;
+    color: #d7e1dc;
+    padding: 55px 6% 0;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.3fr;
+    gap: 35px;
+    padding-bottom: 40px;
+}
+
+.footer-about h2 {
+    color: white;
+    font-size: 26px;
+}
+
+.footer-about p,
+.footer-contact p {
+    color: #cbd5d1;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.footer-links,
+.footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-links h3,
+.footer-contact h3 {
+    color: #ffc477;
+    margin-top: 10px;
+    font-size: 17px;
+}
+
+.footer-links a {
+    color: #d7e1dc;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.footer-links a:hover {
+    color: #ffc477;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 20px 0;
+    font-size: 12px;
+    color: #cbd5d1;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .destination-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .category-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .navbar nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        min-height: 480px;
+        padding: 45px 6%;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .search-box button {
+        width: 100%;
+    }
+
+    .popular-section,
+    .category-section {
+        padding: 50px 5%;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .destination-container,
+    .category-container,
+    .footer-container {
+        grid-template-columns: 1fr;
+    }
+
+    .category-card {
+        height: 280px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+}
+.budget-result {
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 22px;
+    background: #eaf7ef;
+    border: 1px solid #b7dfc5;
+    border-radius: 12px;
+    color: #173b35;
+    box-sizing: border-box;
+}
+
+.budget-result h3 {
+    margin-top: 0;
+}
+
+.budget-result p {
+    line-height: 1.6;
+}
+
+.budget-result[hidden] {
+    display: none;
+}
+
+/* ========================================
+   SMART TRAVEL GUIDE - PREMIUM BUDGET DESIGN
+======================================== */
+
+/* Page background */
+.budget-page {
+    background: #f3f6f2;
+    color: #203d32;
+}
+
+/* Hero section */
+.budget-page .budget-hero {
+    padding: 75px 20px;
+    background-image:
+        linear-gradient(
+            120deg,
+            rgba(15, 48, 38, 0.92),
+            rgba(35, 83, 65, 0.72)
+        ),
+        url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=85");
+    background-size: cover;
+    background-position: center;
+}
+
+.budget-page .budget-hero h1 {
+    background: transparent;
+    font-size: clamp(34px, 5vw, 50px);
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.budget-page .budget-hero > p:last-child {
+    max-width: 550px;
+    margin: 0 auto;
+    line-height: 1.8;
+}
+
+/* Main content spacing */
+.budget-page .budget-main {
+    max-width: 820px;
+    padding: 55px 20px 75px;
+}
+
+.budget-page .budget-heading {
+    margin-bottom: 32px;
+}
+
+.budget-page .budget-heading h2 {
+    color: #203d32;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.budget-page .budget-heading p {
+    color: #718078;
+}
+
+/* Calculator card */
+.budget-page .budget-card {
+    max-width: none;
+    margin: 0;
+    padding: 38px;
+    background: #ffffff;
+    border: 1px solid #e0e9e1;
+    border-radius: 22px;
+    box-shadow: 0 12px 38px rgba(28, 59, 43, 0.08);
+}
+
+/* Input fields */
+.budget-page .budget-field {
+    margin-bottom: 24px;
+}
+
+.budget-page .budget-field label {
+    color: #29483a;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.budget-page .budget-field input {
+    min-height: 49px;
+    padding: 13px 15px;
+    border: 1px solid #dce5dd;
+    border-radius: 10px;
+    background: #f9fbf9;
+    color: #203d32;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.budget-page .budget-field input:focus {
+    border-color: #34765a;
+    box-shadow: 0 0 0 4px rgba(52, 118, 90, 0.12);
+    background: #ffffff;
+}
+
+/* Expense heading */
+.budget-page .expense-heading {
+    margin-top: 30px;
+    padding-bottom: 15px;
+    color: #203d32;
+    border-bottom: 1px solid #e5ece6;
+    font-size: 19px;
+}
+
+/* Calculate button */
+.budget-page .budget-submit {
+    margin-top: 8px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    background: #245b43;
+    box-shadow: 0 5px 12px rgba(36, 91, 67, 0.16);
+    font-weight: 700;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.budget-page .budget-submit:hover {
+    background: #194632;
+    transform: translateY(-2px);
+}
+
+/* Budget summary card */
+.budget-page .budget-result {
+    max-width: none;
+    margin: 28px 0 0;
+    padding: 28px;
+    background: linear-gradient(145deg, #f0f8f1, #ffffff);
+    border: 1px solid #d6e8d9;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(28, 59, 43, 0.05);
+}
+
+.budget-page .budget-result h3 {
+    color: #245b43;
+    font-size: 22px;
+    margin-bottom: 22px;
+}
+
+.budget-page .budget-result p {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 11px 0;
+    margin: 0;
+    border-bottom: 1px solid #e5eee6;
+    line-height: 1.6;
+}
+
+.budget-page .budget-result p strong {
+    color: #203d32;
+    text-align: right;
+}
+
+.budget-page #balanceMessage {
+    font-weight: 700;
+}
+
+.budget-page .budget-result hr {
+    border: 0;
+    border-top: 1px solid #dce8de;
+    margin: 20px 0;
+}
+
+/* Progress bar */
+.budget-page .budget-progress-section {
+    margin: 25px 0;
+}
+
+.budget-page .budget-progress-label {
+    color: #29483a;
+    font-weight: 700;
+}
+
+.budget-page .budget-progress-track {
+    height: 13px;
+    background: #dce8de;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.budget-page .budget-progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.5s ease, background-color 0.3s ease;
+}
+
+.budget-page .budget-progress-text {
+    color: #536c5d;
+    font-size: 13px;
+}
+
+/* Back link and note */
+.budget-page .budget-back {
+    margin-top: 24px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    color: #245b43;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.budget-page .budget-back:hover {
+    background: #f0f5f0;
+    color: #b57a32;
+}
+
+.budget-page .budget-note {
+    margin-top: 22px;
+    color: #78867d;
+}
+
+/* Mobile-friendly layout */
+@media (max-width: 600px) {
+    .budget-page .budget-main {
+        padding: 38px 16px 50px;
+    }
+
+    .budget-page .budget-card {
+        padding: 22px 18px;
+        border-radius: 16px;
+    }
+
+    .budget-page .budget-result {
+        padding: 20px 16px;
+    }
+
+    .budget-page .budget-result p {
+        font-size: 14px;
+    }
+
+    .budget-page .budget-heading h2 {
+        font-size: 27px;
+    }
+
+    .budget-page .budget-hero {
+        padding: 55px 18px;
+    }
+}
+
+/* ===== ENHANCED SMART TRAVEL GUIDE BUDGET DESIGN ===== */
+
+.budget-page {
+    background: #f4f7f5;
+    color: #193b2d;
+}
+
+/* Attractive hero section */
+.budget-page .budget-hero {
+    background:
+        linear-gradient(120deg, rgba(12, 45, 34, 0.94),
+        rgba(37, 105, 73, 0.76)),
+        url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=85");
+    background-size: cover;
+    background-position: center;
+    padding: 85px 20px;
+    color: white;
+}
+
+.budget-page .budget-hero h1 {
+    color: white;
+    font-size: clamp(36px, 5vw, 54px);
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+}
+
+.budget-page .budget-hero p {
+    color: #edf7f0;
+    font-size: 18px;
+}
+
+/* Section heading */
+.budget-page .budget-heading h2 {
+    color: #193b2d;
+    font-size: 34px;
+    font-weight: 800;
+}
+
+.budget-page .budget-heading p {
+    color: #6b7d73;
+    font-size: 16px;
+}
+
+/* Form card */
+.budget-page .budget-card {
+    background: #ffffff;
+    border: 1px solid #e0eae3;
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 18px 50px rgba(25, 59, 45, 0.10);
+}
+
+/* Input labels */
+.budget-page .budget-field label {
+    color: #254c39;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+/* Input boxes */
+.budget-page .budget-field input {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 54px;
+    padding: 15px 17px;
+    background: #f8fbf9;
+    border: 1px solid #d6e3da;
+    border-radius: 12px;
+    font-size: 16px;
+    transition: 0.25s ease;
+}
+
+.budget-page .budget-field input:hover {
+    border-color: #8bb49a;
+}
+
+.budget-page .budget-field input:focus {
+    outline: none;
+    border-color: #26734d;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(38, 115, 77, 0.12);
+}
+
+/* Expense section heading */
+.budget-page .expense-heading {
+    color: #1c5137;
+    font-size: 23px;
+    font-weight: 800;
+    margin-top: 38px;
+    padding: 0 0 16px;
+    border-bottom: 2px solid #e6eee8;
+}
+
+/* Calculate button */
+.budget-page .budget-submit {
+    width: 100%;
+    min-height: 56px;
+    margin-top: 18px;
+    background: linear-gradient(135deg, #26734d, #164b33);
+    color: white;
+    border: none;
+    border-radius: 13px;
+    font-size: 17px;
+    font-weight: 800;
+    box-shadow: 0 8px 20px rgba(22, 75, 51, 0.20);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.budget-page .budget-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(22, 75, 51, 0.25);
+}
+
+/* Results summary */
+.budget-page .budget-result {
+    background: linear-gradient(135deg, #eaf6ee, #ffffff);
+    border: 1px solid #cfe4d5;
+    border-radius: 20px;
+    padding: 30px;
+    margin-top: 30px;
+    box-shadow: 0 12px 30px rgba(25, 59, 45, 0.08);
+}
+
+.budget-page .budget-result h3 {
+    color: #1c6541;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.budget-page .budget-result p {
+    padding: 14px 0;
+    border-bottom: 1px solid #dcebe0;
+    gap: 12px;
+}
+
+.budget-page #balanceMessage {
+    display: block;
+    padding: 16px;
+    margin-top: 18px;
+    background: #ffffff;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+/* Back to home link */
+.budget-page .budget-back {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 20px;
+    border: 1px solid #cbded0;
+    border-radius: 10px;
+    color: #245b43;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.budget-page .budget-back:hover {
+    background: #e5f2e9;
+}
+
+/* Mobile screen adjustments */
+@media (max-width: 600px) {
+    .budget-page .budget-card {
+        padding: 24px 18px;
+        border-radius: 17px;
+    }
+
+    .budget-page .budget-hero {
+        padding: 60px 18px;
+    }
+
+    .budget-page .budget-heading h2 {
+        font-size: 28px;
+    }
+
+    .budget-page .budget-result {
+        padding: 22px 17px;
+    }
+}
+
+/* Destination search in Budget Calculator */
+.destination-field select,
+.destination-field input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #d8e5dc;
+    border-radius: 12px;
+    background: #fbfdfb;
+    color: #263c30;
+    font-size: 15px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.destination-field select:focus,
+.destination-field input:focus {
+    outline: none;
+    border-color: #23835b;
+    box-shadow: 0 0 0 3px #23835b18;
+}
+
+.destination-field .destination-label {
+    margin-top: 16px;
+}
+
+.popular-places {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.destination-chip {
+    padding: 7px 12px;
+    border: 1px solid #d8e9dc;
+    border-radius: 24px;
+    background: #edf7ef;
+    color: #176448;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.destination-chip:hover {
+    background: #d9efdf;
+    transform: translateY(-1px);
+}
+
+.destination-hint {
+    color: #718075;
+    font-size: 12px;
+    margin-top: 9px;
+}
+
+/* =========================================
+   SMART TRAVEL GUIDE - PREMIUM BUDGET PAGE
+   ========================================= */
+
+body.budget-page {
+    margin: 0;
+    background: #f3f7f5;
+    color: #20372d;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Navigation */
+.budget-page .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 18px 7%;
+    background: #ffffff;
+    box-shadow: 0 4px 20px rgba(24, 65, 46, 0.06);
+    position: relative;
+    z-index: 2;
+}
+
+.budget-page .logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #174b36;
+    letter-spacing: -0.7px;
+}
+
+.budget-page .logo span {
+    color: #23a477;
+}
+
+.budget-page .navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.budget-page .navbar nav a {
+    color: #52665b;
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+.budget-page .navbar nav a:hover,
+.budget-page .navbar nav a.active {
+    color: #14754f;
+    background: #e8f6ee;
+}
+
+/* Hero Section */
+.budget-page .budget-hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 75px 20px 85px;
+    text-align: center;
+    color: white;
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(111, 222, 170, 0.24),
+            transparent 28%
+        ),
+        linear-gradient(135deg, #103c2c 0%, #146647 55%, #168568 100%);
+}
+
+.budget-page .budget-hero::before {
+    content: "✈";
+    position: absolute;
+    z-index: -1;
+    right: 10%;
+    top: 5px;
+    font-size: clamp(100px, 16vw, 190px);
+    opacity: 0.12;
+    transform: rotate(-12deg);
+}
+
+.budget-page .budget-hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 330px;
+    height: 330px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 50%;
+    left: -120px;
+    bottom: -220px;
+    box-shadow:
+        0 0 0 35px rgba(255, 255, 255, 0.035),
+        0 0 0 70px rgba(255, 255, 255, 0.025);
+}
+
+.budget-page .budget-subtitle {
+    display: inline-block;
+    margin: 0 0 14px;
+    padding: 8px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.23);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.09);
+    color: #d4f6e2;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.budget-page .budget-hero h1 {
+    margin: 10px 0 16px;
+    font-size: clamp(32px, 5vw, 55px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.15;
+}
+
+.budget-page .budget-hero h1 span {
+    color: #a9f0c7;
+}
+
+.budget-page .budget-hero > p:last-child {
+    max-width: 570px;
+    margin: 0 auto;
+    color: #e0f0e7;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Main Content */
+.budget-page .budget-main {
+    width: 92%;
+    max-width: 820px;
+    margin: -28px auto 45px;
+    position: relative;
+    z-index: 1;
+}
+
+.budget-page .budget-heading {
+    margin: 0 0 25px;
+    text-align: center;
+}
+
+.budget-page .budget-heading h2 {
+    margin: 0 0 10px;
+    color: #174b36;
+    font-size: clamp(25px, 3vw, 32px);
+    font-weight: 800;
+}
+
+.budget-page .budget-heading p {
+    margin: 0;
+    color: #74847a;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Calculator Card */
+.budget-page .budget-card {
+    padding: clamp(22px, 4vw, 42px);
+    background: #ffffff;
+    border: 1px solid #e4eee7;
+    border-radius: 24px;
+    box-shadow: 0 18px 55px rgba(24, 65, 46, 0.10);
+}
+
+/* Form Fields */
+.budget-page .budget-field {
+    min-width: 0;
+    margin-bottom: 22px;
+}
+
+.budget-page .budget-field label {
+    display: block;
+    margin-bottom: 9px;
+    color: #294c39;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.budget-page .budget-field input,
+.budget-page .budget-field select {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 49px;
+    padding: 13px 15px;
+    border: 1px solid #dce8df;
+    border-radius: 12px;
+    outline: none;
+    background: #fbfdfb;
+    color: #253d2f;
+    font-family: inherit;
+    font-size: 15px;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.budget-page .budget-field input::placeholder {
+    color: #a0ada4;
+}
+
+.budget-page .budget-field input:focus,
+.budget-page .budget-field select:focus {
+    border-color: #24996a;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(36, 153, 106, 0.12);
+}
+
+.budget-page .destination-label {
+    margin-top: 22px;
+}
+
+.budget-page .destination-hint {
+    margin: 10px 0;
+    color: #718278;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.budget-page #estimateMessage {
+    margin: 12px 0 0;
+    padding: 13px 15px;
+    border: 1px solid #d9eee1;
+    border-radius: 12px;
+    background: #eff9f2;
+    color: #246744;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Travellers and Duration */
+.budget-page .budget-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.budget-page .budget-row .budget-field {
+    margin-bottom: 12px;
+}
+
+/* Expense Section */
+.budget-page .expense-heading {
+    margin: 18px 0 24px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e7eee8;
+    color: #174b36;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.budget-page .expense-heading::before {
+    content: "₹";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    margin-right: 10px;
+    border-radius: 10px;
+    background: #e8f7ed;
+    color: #19865a;
+    font-size: 18px;
+    vertical-align: middle;
+}
+
+/* Calculate Button */
+.budget-page .budget-submit {
+    display: block;
+    width: 100%;
+    min-height: 54px;
+    margin-top: 10px;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #176849, #20a274);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(23, 104, 73, 0.20);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        filter 0.2s ease;
+}
+
+.budget-page .budget-submit:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+    box-shadow: 0 12px 25px rgba(23, 104, 73, 0.26);
+}
+
+.budget-page .budget-submit:active {
+    transform: translateY(0);
+}
+
+.budget-page .budget-submit:focus-visible {
+    outline: 3px solid #9be6bd;
+    outline-offset: 4px;
+}
+
+/* Results Card */
+.budget-page .budget-result {
+    box-sizing: border-box;
+    margin-top: 28px;
+    padding: clamp(20px, 4vw, 30px);
+    overflow-wrap: anywhere;
+    border: 1px solid #d7eadc;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #f4fbf5, #ffffff);
+    color: #43594b;
+    line-height: 1.9;
+    animation: budgetResultAppear 0.35s ease;
+}
+
+.budget-page .budget-result[hidden] {
+    display: none !important;
+}
+
+.budget-page .budget-result h3 {
+    margin: 0 0 20px;
+    color: #176448;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.budget-page .budget-result p {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 15px;
+    margin: 12px 0;
+}
+
+.budget-page .budget-result strong {
+    color: #174b36;
+    font-weight: 800;
+}
+
+.budget-page #totalExpenses {
+    color: #168457;
+    font-size: 20px;
+}
+
+.budget-page #balanceMessage {
+    display: block;
+    margin: 18px 0;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #eaf7ed;
+    font-weight: 800;
+    line-height: 1.7;
+}
+
+.budget-page .budget-result hr {
+    margin: 22px 0;
+    border: none;
+    border-top: 1px solid #dce9df;
+}
+
+/* Back Link and Note */
+.budget-page .budget-back {
+    display: inline-block;
+    margin-top: 25px;
+    color: #18764f;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.budget-page .budget-back:hover {
+    color: #0b4b30;
+    text-decoration: underline;
+}
+
+.budget-page .budget-note {
+    margin: 22px 0;
+    color: #7b8a80;
+    font-size: 12px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* Footer */
+.budget-page .budget-footer {
+    padding: 27px 20px;
+    background: #103c2c;
+    color: #e5f3e9;
+    text-align: center;
+}
+
+.budget-page .budget-footer p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Result Animation */
+@keyframes budgetResultAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 650px) {
+    .budget-page .navbar {
+        justify-content: center;
+        padding: 16px 5%;
+    }
+
+    .budget-page .navbar nav {
+        justify-content: center;
+        gap: 4px;
+    }
+
+    .budget-page .navbar nav a {
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+
+    .budget-page .budget-hero {
+        padding: 52px 18px 65px;
+    }
+
+    .budget-page .budget-hero h1 {
+        letter-spacing: -0.7px;
+    }
+
+    .budget-page .budget-hero > p:last-child {
+        font-size: 14px;
+    }
+
+    .budget-page .budget-main {
+        width: 94%;
+        margin-top: -20px;
+    }
+
+    .budget-page .budget-card {
+        border-radius: 18px;
+    }
+
+    .budget-page .budget-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .budget-page .budget-result p {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .budget-page *,
+    .budget-page *::before,
+    .budget-page *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

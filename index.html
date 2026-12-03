@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Travel Guide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">Travel<span>Guide.</span></div>
+
+        <nav>
+            <a href="index.html" class="active">Home</a>
+            <a href="explore.html">Explore Destinations</a>
+            <a href="planner.html">Travel Planner</a>
+            <a href="budget.html">Budget Calculator</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-subtitle">EXPLORE THE WORLD WITH US</p>
+
+            <h1>
+                Discover Your Next
+                <span>Adventure</span>
+            </h1>
+
+            <p class="hero-description">
+                Explore beautiful destinations, discover hidden places
+                and create unforgettable travel memories.
+            </p>
+
+            <div class="search-box">
+                <input
+                    type="text"
+                    placeholder="Where do you want to go?"
+                    id="destinationSearch"
+                >
+
+                <button type="button"
+                    onclick="searchDestination()">
+                    Search Destinations
+                </button>
+            </div>
+
+            <a href="explore.html" class="hero-btn">
+                Explore Destinations →
+            </a>
+        </div>
+    </section>
+
+    <!-- Popular Destinations -->
+    <section class="popular-section">
+        <div class="section-heading">
+            <p>FIND YOUR NEXT DESTINATION</p>
+            <h2>Popular Destinations</h2>
+            <span>Explore the most loved places around the world</span>
+        </div>
+
+        <div class="destination-container">
+
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2"
+                     alt="Goa">
+                <div class="destination-info">
+                    <h3>Goa, India</h3>
+                    <p>Beautiful beaches and exciting nightlife.</p>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23"
+                     alt="Manali">
+                <div class="destination-info">
+                    <h3>Manali, India</h3>
+                    <p>Discover mountains and snowy landscapes.</p>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944"
+                     alt="Kerala">
+                <div class="destination-info">
+                    <h3>Kerala, India</h3>
+                    <p>Experience nature and peaceful backwaters.</p>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1599661046827-dacff0c0f09a"
+                     alt="Jaipur">
+                <div class="destination-info">
+                    <h3>Jaipur, India</h3>
+                    <p>Explore royal palaces and rich heritage.</p>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1595815771614-ade9d652a65d"
+                     alt="Kashmir">
+                <div class="destination-info">
+                    <h3>Kashmir, India</h3>
+                    <p>Enjoy breathtaking valleys and lakes.</p>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7"
+                     alt="Switzerland">
+                <div class="destination-info">
+                    <h3>Switzerland</h3>
+                    <p>Experience beautiful Alpine landscapes.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Explore By Category -->
+    <section class="category-section">
+        <div class="section-heading">
+            <p>TRAVEL YOUR WAY</p>
+            <h2>Explore By Category</h2>
+            <span>Find destinations that match your travel style</span>
+        </div>
+
+        <div class="category-container">
+
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e"
+                     alt="Beaches">
+                <div class="category-overlay">
+                    <h3>Beaches</h3>
+                    <p>Relax by beautiful coastlines</p>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b"
+                     alt="Mountains">
+                <div class="category-overlay">
+                    <h3>Mountains</h3>
+                    <p>Discover breathtaking peaks</p>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390"
+                     alt="Cities">
+                <div class="category-overlay">
+                    <h3>Cities</h3>
+                    <p>Experience vibrant city life</p>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523"
+                     alt="Heritage">
+                <div class="category-overlay">
+                    <h3>Heritage</h3>
+                    <p>Explore history and culture</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="footer-container">
+
+            <div class="footer-about" id="about">
+                <h2>Travel<span>Guide.</span></h2>
+                <p>
+                    Discover amazing destinations, explore beautiful
+                    places and make every journey unforgettable.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="explore.html">Explore Destinations</a>
+                <a href="budget.html">Budget Calculator</a>
+                <a href="#about">About Us</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>Popular Destinations</h3>
+                <a href="explore.html">Goa</a>
+                <a href="explore.html">Manali</a>
+                <a href="explore.html">Kerala</a>
+                <a href="explore.html">Switzerland</a>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p>Email: info@travelguide.com</p>
+                <p>Phone: +91 9898989809</p>
+                <p>Location: Hyderabad, India</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 TravelGuide. All Rights Reserved.</p>
+            <p>Explore More. Travel More. Live More.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

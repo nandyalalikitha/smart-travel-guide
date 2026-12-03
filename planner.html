@@ -1,0 +1,642 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Planner | Smart Travel Guide</title>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    --green: #176448;
+    --dark: #123d2d;
+    --light: #e8f5eb;
+    --muted: #68776e;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f6f8f5;
+    color: #203a2e;
+    line-height: 1.6;
+}
+
+nav {
+    background: white;
+    padding: 17px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 3px 15px #183c2c0d;
+}
+
+.logo {
+    color: var(--green);
+    font-size: 22px;
+    font-weight: bold;
+}
+
+nav a {
+    text-decoration: none;
+    color: #34483b;
+    font-weight: bold;
+    margin-left: 17px;
+    font-size: 14px;
+}
+
+nav a:hover { color: #20966b; }
+
+.hero {
+    min-height: 320px;
+    padding: 65px 7%;
+    display: flex;
+    align-items: center;
+    background:
+      linear-gradient(90deg, #082f25e8 0%, #0a3828b8 45%, #123d2d20 100%),
+      url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1800&q=85")
+      center 52% / cover;
+    color: white;
+}
+
+.hero-content { max-width: 680px; }
+
+.hero-label {
+    display: inline-block;
+    background: #ffffff25;
+    border: 1px solid #ffffff65;
+    border-radius: 30px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(34px, 5vw, 55px);
+    line-height: 1.12;
+    margin-bottom: 15px;
+}
+
+.hero p { font-size: 17px; color: #f0f6f1; }
+
+.container { width: 90%; max-width: 1400px; margin: auto; }
+
+.section-intro { text-align: center; margin: 42px 0 25px; }
+
+.section-intro h2 { font-size: clamp(25px, 3vw, 34px); }
+
+.section-intro p { color: var(--muted); margin-top: 5px; }
+
+.planner-form {
+    background: white;
+    border: 1px solid #e4ebe4;
+    border-radius: 23px;
+    padding: 28px;
+    box-shadow: 0 12px 35px #173b2b0b;
+    margin-bottom: 42px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 0.8fr;
+    gap: 22px;
+    align-items: start;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d9e3db;
+    border-radius: 12px;
+    background: #fbfcfb;
+    color: #263c30;
+    font-size: 15px;
+}
+
+input:focus, select:focus {
+    outline: 2px solid #5ca582;
+    border-color: transparent;
+}
+
+.hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+.popular { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+
+.chip {
+    border: 1px solid #dce8df;
+    background: #f2f8f3;
+    color: var(--green);
+    padding: 5px 10px;
+    border-radius: 25px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.chip:hover { background: #dcefe1; }
+
+.primary-button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: var(--green);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 24px;
+    transition: 0.2s;
+}
+
+.primary-button:hover {
+    background: var(--dark);
+    transform: translateY(-2px);
+}
+
+.error { color: #b42318; margin-top: 10px; font-weight: bold; }
+
+.itinerary-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.itinerary-heading h2 { font-size: clamp(24px, 3vw, 32px); }
+
+.badge {
+    display: inline-block;
+    background: #dff1e2;
+    color: var(--green);
+    padding: 8px 15px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.day-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.day-card {
+    background: white;
+    border: 1px solid #e3eae4;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px #173b2b0d;
+    transition: transform 0.25s, box-shadow 0.25s;
+    min-width: 0;
+}
+
+.day-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px #173b2b18;
+}
+
+.day-image {
+    width: 100%;
+    height: 195px;
+    object-fit: cover;
+    display: block;
+    background: #dce9df;
+}
+
+.day-body { padding: 20px; }
+
+.day-number {
+    display: inline-block;
+    background: #e3f3e7;
+    color: var(--green);
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+.day-body h3 { font-size: 22px; line-height: 1.25; }
+
+.day-subtitle { color: var(--muted); font-size: 13px; margin: 5px 0 17px; }
+
+.activity {
+    padding: 12px 0;
+    border-top: 1px solid #edf1ed;
+}
+
+.activity-time {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--green);
+    margin-bottom: 3px;
+}
+
+.activity h4 { font-size: 15px; margin-bottom: 3px; }
+
+.activity p { font-size: 13px; color: var(--muted); }
+
+.tag {
+    display: inline-block;
+    font-size: 11px;
+    color: #416a51;
+    background: #f0f6f0;
+    border-radius: 5px;
+    padding: 3px 7px;
+    margin-top: 6px;
+}
+
+.tips {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    background: linear-gradient(120deg, #e1f4df, #f4f8e9);
+    border: 1px solid #d4e9d0;
+    border-radius: 20px;
+    padding: 26px;
+    margin: 42px 0;
+}
+
+.tip-icon { font-size: 40px; }
+.tips h3 { margin-bottom: 5px; }
+.tips p { color: #51685a; }
+
+footer {
+    background: #123d2d;
+    color: white;
+    text-align: center;
+    padding: 24px;
+    margin-top: 45px;
+}
+
+@media (max-width: 1000px) {
+    .form-grid { grid-template-columns: 1fr 1fr; }
+    .form-grid > div:last-child { grid-column: 1 / -1; }
+    .day-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 650px) {
+    nav { flex-direction: column; }
+    nav a { margin: 0 6px; font-size: 12px; }
+    .hero { padding: 45px 6%; min-height: 280px; }
+    .container { width: 92%; }
+    .planner-form { padding: 20px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-grid > div:last-child { grid-column: auto; }
+    .day-grid { grid-template-columns: 1fr; }
+    .day-image { height: 220px; }
+    .itinerary-heading { align-items: flex-start; flex-direction: column; }
+    .tips { align-items: flex-start; padding: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">✈ Smart Travel Guide</div>
+    <div>
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="budget.html">Budget</a>
+        <a href="planner.html">Planner</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="hero-content">
+        <span class="hero-label">✈ YOUR NEXT ADVENTURE STARTS HERE</span>
+        <h1 id="heroTitle">Plan Your Perfect Trip</h1>
+        <p id="heroDescription">
+            Discover amazing destinations and build your own day-by-day travel itinerary.
+        </p>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="section-intro">
+        <h2>Build Your Travel Itinerary</h2>
+        <p>Choose your destination and plan your trip at your own pace.</p>
+    </section>
+
+    <section class="planner-form">
+        <div class="form-grid">
+            <div>
+                <label for="region">🌍 Travel Region</label>
+                <select id="region">
+                    <option value="India">🇮🇳 India</option>
+                    <option value="International">🌎 International</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="destination">📍 Search Destination</label>
+                <input id="destination" list="destinationSuggestions"
+                       placeholder="Search for a city or destination..."
+                       autocomplete="off">
+                <datalist id="destinationSuggestions"></datalist>
+                <div class="popular" id="popularPlaces"></div>
+                <p class="hint">Choose a suggestion or type a destination.</p>
+            </div>
+
+            <div>
+                <label for="days">📅 Trip Duration</label>
+                <input type="number" id="days" min="1" max="30"
+                       step="1" value="3" placeholder="Number of days">
+                <p class="hint">Choose from 1 to 30 days.</p>
+            </div>
+        </div>
+
+        <button class="primary-button" id="generatePlan">
+            ✈ Show My Travel Plan →
+        </button>
+        <p class="error" id="errorMessage" role="alert"></p>
+    </section>
+
+    <section id="itinerary">
+        <div class="itinerary-heading">
+            <h2 id="planTitle">Your Travel Itinerary</h2>
+            <span class="badge" id="planBadge">Ready to explore</span>
+        </div>
+        <div class="day-grid" id="dayCards"></div>
+    </section>
+
+    <section class="tips">
+        <div class="tip-icon">💡</div>
+        <div>
+            <h3>Smart Travel Tips</h3>
+            <p>
+                Check weather, opening hours, transport and accommodation before travelling.
+                Keep some extra money for unexpected expenses and group nearby attractions
+                together to save time.
+            </p>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Smart Travel Guide | Explore More, Travel Better 🌍</p>
+</footer>
+
+<script>
+const destinationData = {
+    India: {
+        "Goa": ["Fort Aguada","Baga Beach","Calangute Beach","Fontainhas","Basilica of Bom Jesus","Palolem Beach","Anjuna Market","Dona Paula"],
+        "Manali": ["Hadimba Temple","Mall Road","Solang Valley","Old Manali","Naggar Castle","Vashisht Village","Beas River viewpoints","Local cafés"],
+        "Kerala": ["Fort Kochi","Chinese Fishing Nets","Munnar Tea Gardens","Tea Museum","Alleppey Backwaters","Houseboat Cruise","Periyar Nature Area","Spice Gardens"],
+        "Jaipur": ["Hawa Mahal","City Palace","Amber Fort","Jantar Mantar","Jal Mahal","Nahargarh Fort","Albert Hall Museum","Johari Bazaar"],
+        "Kashmir": ["Dal Lake","Nishat Bagh","Shalimar Bagh","Gulmarg Meadows","Pahalgam Valley","Lidder River viewpoints","Srinagar Old City","Handicraft Markets"],
+        "Hyderabad": ["Charminar","Golconda Fort","Salar Jung Museum","Hussain Sagar","Birla Mandir","Qutb Shahi Tombs","Shilparamam","Laad Bazaar"],
+        "Ooty": ["Botanical Garden","Ooty Lake","Doddabetta Peak","Tea Factory","Sim's Park","Dolphin's Nose","Nilgiri Mountain Railway","Commercial Road"],
+        "Agra": ["Taj Mahal","Agra Fort","Mehtab Bagh","Itmad-ud-Daulah","Fatehpur Sikri","Buland Darwaza","Local Handicraft Shops","Old Agra Markets"],
+        "Delhi": ["Red Fort","India Gate","Qutub Minar","Humayun's Tomb","Lotus Temple","Akshardham","Chandni Chowk","National Museum"],
+        "Mumbai": ["Gateway of India","Marine Drive","Elephanta Caves","CSMT","Juhu Beach","Siddhivinayak Temple","Colaba Causeway","Bandra"],
+        "Bengaluru": ["Lalbagh Garden","Cubbon Park","Bengaluru Palace","Vidhana Soudha","ISKCON Temple","Commercial Street","Bangalore Fort","Ulsoor Lake"],
+        "Chennai": ["Marina Beach","Kapaleeshwarar Temple","Fort St. George","Government Museum","San Thome Basilica","Elliot's Beach","Mylapore","DakshinaChitra"],
+        "Kolkata": ["Victoria Memorial","Howrah Bridge","Indian Museum","Dakshineswar Temple","St. Paul's Cathedral","Prinsep Ghat","College Street","New Market"],
+        "Mysuru": ["Mysore Palace","Chamundi Hills","Brindavan Gardens","St. Philomena's Church","Mysore Zoo","Devaraja Market","Jaganmohan Palace","Karanji Lake"],
+        "Varanasi": ["Dashashwamedh Ghat","Kashi Vishwanath Temple","Assi Ghat","Sarnath","Ganga Riverfront","Banaras Hindu University","Silk Markets","Old City Streets"],
+        "Udaipur": ["City Palace","Lake Pichola","Jag Mandir","Saheliyon Ki Bari","Fateh Sagar Lake","Jagdish Temple","Bagore Ki Haveli","Local Markets"]
+    },
+    International: {
+        "Dubai": ["Burj Khalifa","Dubai Mall","Dubai Marina","Palm Jumeirah","Museum of the Future","Old Dubai","Dubai Creek","Desert Safari"],
+        "Singapore": ["Gardens by the Bay","Marina Bay Sands","Sentosa Island","Universal Studios","Chinatown","Little India","Botanic Gardens","Merlion Park"],
+        "Paris": ["Eiffel Tower","Louvre Museum","Notre-Dame Area","Montmartre","Arc de Triomphe","Champs-Élysées","Musée d'Orsay","Seine Riverfront"],
+        "London": ["Tower of London","British Museum","Buckingham Palace","Tower Bridge","Westminster Abbey","Hyde Park","Covent Garden","London Eye"],
+        "Bali": ["Ubud","Tegallalang Rice Terraces","Uluwatu Temple","Seminyak Beach","Tanah Lot","Monkey Forest","Kuta Beach","Art Markets"],
+        "Maldives": ["Malé City","Local Island Tour","Beach Relaxation","Snorkelling Excursion","Sandbank Visit","Marine Life Excursion","Island Café","Sunset Cruise"],
+        "Thailand": ["Grand Palace","Wat Arun","Chatuchak Market","Phi Phi Islands","Phuket Old Town","Railay Beach","Chiang Mai Old City","Local Food Markets"],
+        "Switzerland": ["Lucerne Old Town","Lake Lucerne","Interlaken","Jungfraujoch","Lauterbrunnen Valley","Zermatt","Lake Geneva","Zurich Old Town"],
+        "New York": ["Central Park","Times Square","Statue of Liberty","Brooklyn Bridge","Metropolitan Museum","Rockefeller Center","High Line","Fifth Avenue"],
+        "Tokyo": ["Shibuya Crossing","Senso-ji Temple","Tokyo Skytree","Meiji Shrine","Shinjuku","Ueno Park","Tsukiji Market","Akihabara"],
+        "Rome": ["Colosseum","Roman Forum","Trevi Fountain","Pantheon","Vatican Museums","St. Peter's Basilica","Piazza Navona","Trastevere"],
+        "Sydney": ["Sydney Opera House","Harbour Bridge","Bondi Beach","Royal Botanic Garden","The Rocks","Taronga Zoo","Darling Harbour","Manly Beach"],
+        "Kuala Lumpur": ["Petronas Twin Towers","Batu Caves","KL Tower","Merdeka Square","Central Market","KLCC Park","Jalan Alor","Thean Hou Temple"],
+        "Istanbul": ["Hagia Sophia","Blue Mosque","Topkapi Palace","Grand Bazaar","Basilica Cistern","Galata Tower","Spice Bazaar","Bosphorus"],
+        "Cairo": ["Giza Pyramids","Great Sphinx","Egyptian Museum","Khan el-Khalili","Citadel of Saladin","Coptic Cairo","Nile Riverfront","Old Cairo"],
+        "Amsterdam": ["Rijksmuseum","Van Gogh Museum","Anne Frank House","Canal Belt","Vondelpark","Dam Square","Jordaan","Albert Cuyp Market"]
+    }
+};
+
+const imageCollection = [
+    "photo-1500375592092-40eb2168fd21",
+    "photo-1501785888041-af3ef285b470",
+    "photo-1464822759023-fed622ff2c3b",
+    "photo-1516483638261-f4dbaf036963",
+    "photo-1519501025264-65ba15a82390",
+    "photo-1533105079780-92b9be482077",
+    "photo-1476514525535-07fb3b4ae5f1",
+    "photo-1499856871958-5b9627545d1a"
+];
+
+const regionInput = document.getElementById("region");
+const destinationInput = document.getElementById("destination");
+const daysInput = document.getElementById("days");
+const suggestions = document.getElementById("destinationSuggestions");
+const popularPlaces = document.getElementById("popularPlaces");
+const dayCards = document.getElementById("dayCards");
+const errorMessage = document.getElementById("errorMessage");
+
+function updateSuggestions() {
+    const places = Object.keys(destinationData[regionInput.value]);
+    suggestions.replaceChildren();
+    popularPlaces.replaceChildren();
+
+    places.forEach(function(place) {
+        const option = document.createElement("option");
+        option.value = place;
+        suggestions.appendChild(option);
+    });
+
+    places.slice(0, 6).forEach(function(place) {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "chip";
+        chip.textContent = place;
+        chip.addEventListener("click", function() {
+            destinationInput.value = place;
+            displayPlan();
+        });
+        popularPlaces.appendChild(chip);
+    });
+
+    destinationInput.value = "";
+    dayCards.replaceChildren();
+    errorMessage.textContent = "";
+    document.getElementById("planTitle").textContent = "Your Travel Itinerary";
+    document.getElementById("planBadge").textContent = "Ready to explore";
+}
+
+function createActivity(place, time) {
+    const descriptions = {
+        Morning: "Start your day exploring this attraction. Check opening hours before visiting.",
+        Afternoon: "Discover the surroundings, take photographs and explore nearby places.",
+        Evening: "Enjoy a relaxed visit and explore local cafés, shops or viewpoints."
+    };
+
+    return {
+        title: place,
+        description: descriptions[time],
+        category: time === "Morning" ? "Sightseeing" :
+                  time === "Afternoon" ? "Explore & discover" : "Leisure"
+    };
+}
+
+function displayPlan() {
+    errorMessage.textContent = "";
+
+    const region = regionInput.value;
+    const destination = destinationInput.value.trim();
+    const days = Number(daysInput.value);
+
+    if (!destination) {
+        errorMessage.textContent = "Please enter or select a destination.";
+        destinationInput.focus();
+        return;
+    }
+
+    if (!Number.isInteger(days) || days < 1 || days > 30) {
+        errorMessage.textContent = "Enter a whole number of days between 1 and 30.";
+        daysInput.focus();
+        return;
+    }
+
+    const destinationList = destinationData[region];
+    const matched = Object.keys(destinationList).find(function(place) {
+        return place.toLowerCase() === destination.toLowerCase();
+    });
+
+    const attractions = matched ? destinationList[matched] : [
+        destination + " city centre",
+        "Popular local attractions",
+        "Historic landmarks",
+        "Local markets",
+        "Museums and cultural sites",
+        "Parks and gardens",
+        "Local food areas",
+        "Scenic viewpoints"
+    ];
+
+    document.getElementById("heroTitle").textContent =
+        "Plan Your Perfect " + destination + " Trip";
+
+    document.getElementById("heroDescription").textContent =
+        "Discover " + destination + " and create a travel plan for your " +
+        days + (days === 1 ? "-day journey." : "-day journey.");
+
+    document.getElementById("planTitle").textContent =
+        destination + " — Your Travel Itinerary";
+
+    document.getElementById("planBadge").textContent =
+        days + (days === 1 ? "-Day Trip" : "-Day Trip");
+
+    dayCards.replaceChildren();
+
+    for (let i = 0; i < days; i++) {
+        const card = document.createElement("article");
+        card.className = "day-card";
+
+        const image = document.createElement("img");
+        image.className = "day-image";
+        image.alt = destination + " travel scenery";
+        image.loading = "lazy";
+
+        const photoId = imageCollection[i % imageCollection.length];
+        image.src = "https://images.unsplash.com/" + photoId +
+            "?auto=format&fit=crop&w=850&q=80";
+
+        image.onerror = function() {
+            image.style.display = "none";
+        };
+
+        const body = document.createElement("div");
+        body.className = "day-body";
+
+        const number = document.createElement("span");
+        number.className = "day-number";
+        number.textContent = "DAY " + (i + 1);
+
+        const title = document.createElement("h3");
+        title.textContent = matched ? attractions[(i * 3) % attractions.length] : destination;
+
+        const subtitle = document.createElement("p");
+        subtitle.className = "day-subtitle";
+        subtitle.textContent = "Explore, discover and enjoy";
+
+        body.append(number, title, subtitle);
+
+        ["Morning", "Afternoon", "Evening"].forEach(function(time, index) {
+            const place = attractions[(i * 3 + index) % attractions.length];
+            const activityData = createActivity(place, time);
+
+            const activity = document.createElement("div");
+            activity.className = "activity";
+
+            const timeLabel = document.createElement("div");
+            timeLabel.className = "activity-time";
+            timeLabel.textContent = time;
+
+            const activityTitle = document.createElement("h4");
+            activityTitle.textContent = activityData.title;
+
+            const description = document.createElement("p");
+            description.textContent = activityData.description;
+
+            const tag = document.createElement("span");
+            tag.className = "tag";
+            tag.textContent = activityData.category;
+
+            activity.append(timeLabel, activityTitle, description, tag);
+            body.appendChild(activity);
+        });
+
+        card.append(image, body);
+        dayCards.appendChild(card);
+    }
+
+    if (!matched) {
+        const note = document.createElement("p");
+        note.className = "hint";
+        note.style.marginBottom = "15px";
+        note.textContent =
+            "This destination is not in our curated list. These are general planning suggestions, not verified local recommendations.";
+        dayCards.prepend(note);
+    }
+
+    document.getElementById("itinerary").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+regionInput.addEventListener("change", updateSuggestions);
+document.getElementById("generatePlan").addEventListener("click", displayPlan);
+
+destinationInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        displayPlan();
+    }
+});
+
+updateSuggestions();
+destinationInput.value = "Goa";
+displayPlan();
+</script>
+
+</body>
+</html>

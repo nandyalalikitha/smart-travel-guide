@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Budget Planner | TravelGuide</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+
+    <style>
+        body.budget-page {
+            margin: 0;
+            background: #f2f7fc;
+            color: #18334f;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        .budget-page *,
+        .budget-page *::before,
+        .budget-page *::after {
+            box-sizing: border-box;
+        }
+
+        .budget-page .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            padding: 17px 7%;
+            background: #fff;
+            box-shadow: 0 3px 20px rgba(20,65,105,.07);
+        }
+
+        .budget-page .logo {
+            color: #123b64;
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -.8px;
+        }
+
+        .budget-page .logo span {
+            color: #2196d2;
+        }
+
+        .budget-page .navbar nav {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .budget-page .navbar nav a {
+            padding: 10px 13px;
+            border-radius: 10px;
+            color: #536b81;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .budget-page .navbar nav a:hover,
+        .budget-page .navbar nav a.active {
+            color: #0878b7;
+            background: #e7f5ff;
+        }
+
+        .budget-page .budget-hero {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            padding: 78px 20px 105px;
+            text-align: center;
+            color: #fff;
+            background:
+                linear-gradient(110deg, rgba(7,36,69,.91), rgba(13,111,166,.72)),
+                url("https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1800&q=85")
+                center 48% / cover no-repeat,
+                linear-gradient(135deg, #103b66, #169bd5);
+        }
+
+        .budget-page .budget-hero::before {
+            content: "✈";
+            position: absolute;
+            z-index: -1;
+            right: 9%;
+            top: 5px;
+            font-size: clamp(100px, 16vw, 190px);
+            color: rgba(255,255,255,.13);
+            transform: rotate(-12deg);
+        }
+
+        .budget-page .budget-hero::after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            bottom: -75px;
+            left: -5%;
+            width: 110%;
+            height: 120px;
+            border-radius: 50% 50% 0 0;
+            background: #f2f7fc;
+        }
+
+        .budget-page .budget-subtitle {
+            display: inline-block;
+            margin: 0 0 17px;
+            padding: 9px 16px;
+            border: 1px solid rgba(255,255,255,.35);
+            border-radius: 30px;
+            background: rgba(255,255,255,.12);
+            color: #e1f5ff;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .budget-page .budget-hero h1 {
+            margin: 8px 0 17px;
+            font-size: clamp(34px, 5vw, 58px);
+            line-height: 1.15;
+            letter-spacing: -1.5px;
+            font-weight: 800;
+        }
+
+        .budget-page .budget-hero h1 span {
+            color: #8fe2ff;
+        }
+
+        .budget-page .budget-hero > p:last-child {
+            max-width: 590px;
+            margin: 0 auto;
+            color: #e5f5ff;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .budget-page .budget-main {
+            position: relative;
+            z-index: 1;
+            width: 92%;
+            max-width: 850px;
+            margin: -25px auto 50px;
+        }
+
+        .budget-page .budget-heading {
+            margin-bottom: 26px;
+            text-align: center;
+        }
+
+        .budget-page .budget-heading h2 {
+            margin: 0 0 10px;
+            color: #123e68;
+            font-size: clamp(25px, 3vw, 32px);
+            font-weight: 800;
+        }
+
+        .budget-page .budget-heading p {
+            margin: 0;
+            color: #74889b;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .budget-page .budget-card {
+            padding: clamp(22px, 4vw, 42px);
+            border: 1px solid #e0ebf5;
+            border-radius: 25px;
+            background: #fff;
+            box-shadow: 0 20px 55px rgba(20,65,105,.10);
+        }
+
+        .budget-page .budget-field {
+            min-width: 0;
+            margin-bottom: 22px;
+        }
+
+        .budget-page .budget-field label {
+            display: block;
+            margin-bottom: 9px;
+            color: #294a67;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .budget-page .budget-field input,
+        .budget-page .budget-field select {
+            display: block;
+            width: 100%;
+            min-width: 0;
+            min-height: 50px;
+            padding: 13px 15px;
+            border: 1px solid #d8e5f0;
+            border-radius: 12px;
+            outline: none;
+            background: #f9fcff;
+            color: #1b3b58;
+            font-family: inherit;
+            font-size: 15px;
+            transition: .2s ease;
+        }
+
+        .budget-page .budget-field input:focus,
+        .budget-page .budget-field select:focus {
+            border-color: #168dcc;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(22,141,204,.12);
+        }
+
+        .budget-page .destination-label {
+            margin-top: 23px;
+        }
+
+        .budget-page .destination-hint,
+        .budget-page .feature-description {
+            color: #74889b;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .budget-page #estimateMessage {
+            margin: 12px 0 0;
+            padding: 14px 16px;
+            border: 1px solid #d7ebf8;
+            border-radius: 12px;
+            background: #eff8ff;
+            color: #176a9c;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .budget-page .budget-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .budget-page .budget-row .budget-field {
+            margin-bottom: 12px;
+        }
+
+        .budget-page .expense-heading {
+            margin: 20px 0 24px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e5edf5;
+            color: #123e68;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .budget-page .expense-heading::before {
+            content: "₹";
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            margin-right: 10px;
+            border-radius: 11px;
+            background: #e6f5ff;
+            color: #1187c5;
+            vertical-align: middle;
+        }
+
+        .budget-page .budget-submit {
+            display: block;
+            width: 100%;
+            min-height: 55px;
+            margin-top: 10px;
+            padding: 15px 20px;
+            border: 0;
+            border-radius: 13px;
+            background: linear-gradient(110deg, #126cb0, #19a9df);
+            color: #fff;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 9px 22px rgba(18,108,176,.23);
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .budget-page .budget-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 13px 27px rgba(18,108,176,.30);
+        }
+
+        .budget-page .budget-result {
+            margin-top: 28px;
+            padding: clamp(20px, 4vw, 30px);
+            overflow-wrap: anywhere;
+            border: 1px solid #d5e8f7;
+            border-radius: 18px;
+            background: linear-gradient(145deg, #eef8ff, #fff);
+            color: #405e77;
+            line-height: 1.9;
+        }
+
+        .budget-page .budget-result[hidden] {
+            display: none !important;
+        }
+
+        .budget-page .budget-result h3 {
+            margin: 0 0 20px;
+            color: #12578d;
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .budget-page .budget-result p {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 5px 15px;
+            margin: 12px 0;
+        }
+
+        .budget-page .budget-result strong {
+            color: #163f62;
+            font-weight: 800;
+        }
+
+        .budget-page #totalExpenses {
+            color: #087fbd;
+            font-size: 20px;
+        }
+
+        .budget-page #balanceMessage {
+            display: block;
+            margin: 18px 0;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: #e7f4ff;
+            font-weight: 800;
+            line-height: 1.7;
+        }
+
+        .budget-page .budget-result hr {
+            margin: 22px 0;
+            border: 0;
+            border-top: 1px solid #d8e7f3;
+        }
+
+        /* New feature styles */
+
+        .budget-page .feature-panel {
+            margin-top: 28px;
+            padding: clamp(20px, 4vw, 32px);
+            border: 1px solid #dfebf5;
+            border-radius: 22px;
+            background: #fff;
+            box-shadow: 0 12px 35px rgba(20,65,105,.07);
+        }
+
+        .budget-page .feature-panel h3 {
+            margin: 0 0 12px;
+            color: #123e68;
+            font-size: 22px;
+        }
+
+        .budget-page .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 18px;
+        }
+
+        .budget-page .feature-box {
+            min-width: 0;
+            padding: 18px;
+            border: 1px solid #e1edf6;
+            border-radius: 15px;
+            background: #f8fbff;
+        }
+
+        .budget-page .feature-box label {
+            display: block;
+            margin-bottom: 8px;
+            color: #294a67;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .budget-page .feature-box input {
+            width: 100%;
+            min-width: 0;
+            min-height: 44px;
+            padding: 10px;
+            border: 1px solid #d8e5f0;
+            border-radius: 10px;
+            background: #fff;
+            color: #18334f;
+            font: inherit;
+        }
+
+        .budget-page .feature-button {
+            width: 100%;
+            margin-top: 14px;
+            padding: 13px 16px;
+            border: 0;
+            border-radius: 11px;
+            background: linear-gradient(110deg, #126cb0, #19a9df);
+            color: #fff;
+            font: inherit;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .budget-page .feature-button:hover {
+            filter: brightness(.96);
+        }
+
+        .budget-page .feature-output {
+            margin-top: 16px;
+            padding: 15px;
+            border-radius: 12px;
+            background: #eaf6ff;
+            color: #185782;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .budget-page .feature-output:empty {
+            display: none;
+        }
+
+        .budget-page .budget-progress-track {
+            width: 100%;
+            height: 14px;
+            margin: 12px 0;
+            overflow: hidden;
+            border-radius: 20px;
+            background: #dceaf5;
+        }
+
+        .budget-page .budget-progress-fill {
+            width: 0;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #19a9df, #126cb0);
+            transition: width .3s ease;
+        }
+
+        .budget-page .expense-chart {
+            width: min(230px, 100%);
+            aspect-ratio: 1;
+            margin: 22px auto;
+            border-radius: 50%;
+            background: #dceaf5;
+            position: relative;
+        }
+
+        .budget-page .expense-chart::after {
+            content: "Expenses";
+            position: absolute;
+            inset: 24%;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #fff;
+            color: #123e68;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .budget-page .chart-legend {
+            display: grid;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .budget-page .chart-legend p {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 0;
+            color: #405e77;
+        }
+
+        .budget-page .chart-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            margin-right: 7px;
+            border-radius: 3px;
+        }
+
+        .budget-page .status-good {
+            color: #18794e;
+        }
+
+        .budget-page .status-warning {
+            color: #a16207;
+        }
+
+        .budget-page .status-bad {
+            color: #c62828;
+        }
+
+        .budget-page .budget-back {
+            display: inline-block;
+            margin-top: 24px;
+            color: #0878b7;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .budget-page .budget-back:hover {
+            color: #064b7b;
+            text-decoration: underline;
+        }
+
+        .budget-page .budget-note {
+            margin: 22px 0;
+            color: #74889b;
+            font-size: 12px;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        .budget-page .budget-footer {
+            padding: 28px 20px;
+            background: #102f4c;
+            color: #e4f3ff;
+            text-align: center;
+        }
+
+        .budget-page .budget-footer p {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 650px) {
+            body.budget-page .navbar {
+                justify-content: center;
+                padding: 16px 4%;
+            }
+
+            .budget-page .navbar nav {
+                justify-content: center;
+                gap: 3px;
+            }
+
+            .budget-page .navbar nav a {
+                padding: 9px 8px;
+                font-size: 12px;
+            }
+
+            .budget-page .budget-hero {
+                padding: 53px 18px 90px;
+            }
+
+            .budget-page .budget-main {
+                width: 94%;
+                margin-top: -24px;
+            }
+
+            .budget-page .budget-card {
+                border-radius: 19px;
+            }
+
+            .budget-page .budget-row,
+            .budget-page .feature-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .budget-page .budget-result p {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .budget-page *,
+            .budget-page *::before,
+            .budget-page *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="budget-page">
+
+    <header class="navbar">
+        <div class="logo">Travel<span>Guide.</span></div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="explore.html">Explore Destinations</a>
+            <a href="budget.html" class="active">Budget Calculator</a>
+        </nav>
+    </header>
+
+    <section class="budget-hero">
+        <p class="budget-subtitle">YOUR NEXT ADVENTURE STARTS HERE</p>
+
+        <h1>Plan Your Trip.<br>
+            <span>Know Your Budget.</span>
+        </h1>
+
+        <p>
+            Discover new places, plan your expenses and travel with confidence.
+            Your next adventure starts with a smart budget.
+        </p>
+    </section>
+
+    <main class="budget-main">
+
+        <div class="budget-heading">
+            <h2>Let's Plan Your Journey ✈️</h2>
+            <p>Tell us about your trip to estimate your travel expenses.</p>
+        </div>
+
+        <form id="budgetForm" class="budget-card">
+
+            <div class="budget-field destination-field">
+                <label for="region">🌍 Where Would You Like to Travel?</label>
+
+                <select id="region" required>
+                    <option value="India">🇮🇳 Explore India</option>
+                    <option value="International">🌎 Explore International Destinations</option>
+                </select>
+
+                <label for="destination" class="destination-label">
+                    📍 Choose Your Destination
+                </label>
+
+                <input
+                    type="text"
+                    id="destination"
+                    list="destinationOptions"
+                    placeholder="Type a destination, e.g. Goa or Paris"
+                    autocomplete="off"
+                    required
+                >
+
+                <datalist id="destinationOptions"></datalist>
+
+                <p class="destination-hint">
+                    Type a place to see matching suggestions for your selected region.
+                </p>
+
+                <p id="estimateMessage" aria-live="polite">
+                    Enter a destination to see estimated expenses.
+                </p>
+            </div>
+
+            <div class="budget-row">
+                <div class="budget-field">
+                    <label for="travelers">👥 Travellers</label>
+                    <input type="number" id="travelers" min="1" max="100"
+                           step="1" value="1" required>
+                </div>
+
+                <div class="budget-field">
+                    <label for="days">📅 Trip Duration (Days)</label>
+                    <input type="number" id="days" min="1" max="365"
+                           step="1" value="1" required>
+                </div>
+            </div>
+
+            <h3 class="expense-heading">Your Trip Expenses</h3>
+
+            <div class="budget-field">
+                <label for="budgetLimit">💳 Your Total Budget Limit (₹)</label>
+                <input type="number" id="budgetLimit" min="0.01"
+                       step="0.01" placeholder="Enter your maximum budget" required>
+            </div>
+
+            <div class="budget-field">
+                <label for="transport">🚆 Transport Cost (₹)</label>
+                <input type="number" id="transport" min="0" step="0.01"
+                       value="0" required>
+            </div>
+
+            <div class="budget-field">
+                <label for="hotel">🏨 Hotel / Accommodation Cost (₹)</label>
+                <input type="number" id="hotel" min="0" step="0.01"
+                       value="0" required>
+            </div>
+
+            <div class="budget-field">
+                <label for="food">🍽️ Food Cost (₹)</label>
+                <input type="number" id="food" min="0" step="0.01"
+                       value="0" required>
+            </div>
+
+            <div class="budget-field">
+                <label for="other">🛍️ Other Expenses (₹)</label>
+                <input type="number" id="other" min="0" step="0.01"
+                       value="0" required>
+            </div>
+
+            <button type="submit" class="budget-submit">
+                Calculate My Travel Budget →
+            </button>
+
+            <div id="budgetResult" class="budget-result"
+                 aria-live="polite" hidden>
+
+                <h3>✨ Your Travel Budget Summary</h3>
+
+                <p>
+                    <span>Destination</span>
+                    <strong id="displayDestination">-</strong>
+                </p>
+
+                <p>
+                    <span>Total Estimated Expenses</span>
+                    <strong id="totalExpenses">₹0</strong>
+                </p>
+
+                <p>
+                    <span>Your Budget Limit</span>
+                    <strong id="displayBudgetLimit">₹0</strong>
+                </p>
+
+                <p id="balanceMessage"></p>
+
+                <hr>
+
+                <p>
+                    <span>Cost Per Person</span>
+                    <strong id="perPersonCost">₹0</strong>
+                </p>
+
+                <p>
+                    <span>Cost Per Person Per Day</span>
+                    <strong id="perPersonDayCost">₹0</strong>
+                </p>
+
+                <!-- FEATURE 1: EXPENSE BREAKDOWN CHART -->
+                <hr>
+
+                <h3>📊 Where Your Money Goes</h3>
+                <p class="feature-description">
+                    See how your estimated expenses are divided.
+                </p>
+
+                <div id="expenseChart" class="expense-chart"
+                     role="img" aria-label="Expense breakdown chart"></div>
+
+                <div id="chartLegend" class="chart-legend"></div>
+
+                <!-- FEATURE 2: BUDGET STATUS AND PROGRESS -->
+                <hr>
+
+                <h3>💙 Your Budget Health</h3>
+
+                <div id="budgetStatus" class="feature-output">
+                    Calculate your budget to see your status.
+                </div>
+
+                <div id="budgetProgress" class="budget-progress-track"
+                     role="progressbar" aria-label="Budget used"
+                     aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div id="budgetProgressFill" class="budget-progress-fill"></div>
+                </div>
+
+                <p id="budgetProgressText" class="feature-description">
+                    Your budget progress will appear here.
+                </p>
+
+                <!-- FEATURE 4: DAILY SPENDING ALLOWANCE -->
+                <hr>
+
+                <h3>💰 Daily Spending Allowance</h3>
+
+                <div id="dailyAllowance" class="feature-output">
+                    Your daily allowance will appear after calculation.
+                </div>
+
+                <!-- FEATURE 5: DOWNLOAD REPORT -->
+                <button type="button" id="downloadBudgetReport"
+                        class="feature-button">
+                    ⬇️ Download My Budget Report
+                </button>
+            </div>
+
+            <a href="index.html" class="budget-back">← Back to Home</a>
+        </form>
+
+        <!-- FEATURE 3: DESTINATION COMPARISON -->
+        <section class="feature-panel" id="destinationComparison">
+            <h3>🌍 Compare Destinations</h3>
+
+            <p class="feature-description">
+                Compare estimated costs for two destinations using your
+                selected number of travellers and trip duration.
+                These are approximate prices, not live travel prices.
+            </p>
+
+            <div class="feature-grid">
+                <div class="feature-box">
+                    <label for="compareDestination1">First Destination</label>
+                    <input type="text" id="compareDestination1"
+                           list="destinationOptions" placeholder="e.g. Goa">
+                </div>
+
+                <div class="feature-box">
+                    <label for="compareDestination2">Second Destination</label>
+                    <input type="text" id="compareDestination2"
+                           list="destinationOptions" placeholder="e.g. Kerala">
+                </div>
+            </div>
+
+            <button type="button" id="compareDestinationsButton"
+                    class="feature-button">
+                Compare Estimated Costs
+            </button>
+
+            <div id="comparisonResult" class="feature-output"
+                 aria-live="polite"></div>
+        </section>
+
+        <p class="budget-note">
+            Travel smarter, spend wisely and make every journey memorable.
+            Estimates depend on your destination and entered expenses.
+        </p>
+    </main>
+
+    <footer class="budget-footer">
+        <p>© 2026 TravelGuide. Explore More. Travel More. 🌊</p>
+    </footer>
+
+    <!-- Destination Suggestions -->
+    <script>
+        const budgetDestinationData = {
+            India: [
+                "Goa", "Manali", "Kerala", "Jaipur", "Kashmir",
+                "Hyderabad", "Ooty", "Agra", "Delhi", "Mumbai",
+                "Bengaluru", "Chennai", "Kolkata", "Mysuru",
+                "Varanasi", "Udaipur", "Shimla", "Rishikesh",
+                "Amritsar", "Darjeeling", "Pune", "Munnar",
+                "Andaman Islands", "Coorg", "Visakhapatnam",
+                "Tirupati", "Hampi", "Leh", "Jodhpur", "Ayodhya"
+            ],
+            International: [
+                "Dubai", "Singapore", "Paris", "London", "Bali",
+                "Maldives", "Thailand", "Switzerland", "New York",
+                "Tokyo", "Rome", "Sydney", "Kuala Lumpur",
+                "Istanbul", "Cairo", "Amsterdam", "Malaysia",
+                "Japan", "South Korea", "Australia", "New Zealand",
+                "Italy", "France", "Greece", "Indonesia",
+                "Vietnam", "Nepal", "Sri Lanka", "Canada", "USA"
+            ]
+        };
+
+        const regionSelect = document.getElementById("region");
+        const destinationInput = document.getElementById("destination");
+        const destinationOptions = document.getElementById("destinationOptions");
+        const estimateMessage = document.getElementById("estimateMessage");
+
+        function updateDestinationOptions() {
+            const places = budgetDestinationData[regionSelect.value];
+
+            destinationOptions.replaceChildren();
+
+            places.forEach(function(place) {
+                const option = document.createElement("option");
+                option.value = place;
+                destinationOptions.appendChild(option);
+            });
+
+            destinationInput.value = "";
+
+            estimateMessage.textContent =
+                "Enter a destination to see estimated expenses.";
+        }
+
+        regionSelect.addEventListener("change", updateDestinationOptions);
+        updateDestinationOptions();
+    </script>
+
+</body>
+</html>
